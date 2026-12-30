@@ -24,26 +24,15 @@ Edita `js/config.js` y completa `whatsappNumber` con el número comercial en for
 
 ### Precios y disponibilidad
 
-El catálogo muestra el rango de la colección, de $130.000 a $195.000 COP (`priceRange` en `js/products.js` y el bloque `facts` de `index.html`). Cuando un modelo tenga precio definitivo, ponlo en `price` y reemplaza al rango en su ficha. La disponibilidad y el texto descriptivo también se editan allí. El catálogo refleja los cambios automáticamente.
+El catálogo muestra el rango comercial informado de **$130.000 a $195.000 COP**. El precio individual de cada modelo sigue pendiente; edita `js/products.js` para asignarlo en `price` cuando esté confirmado. La disponibilidad y los textos también se editan allí. El catálogo refleja los cambios automáticamente.
+
+### Información comercial incluida
+
+Se integraron las descripciones suministradas para PITBOSS, RADAR y MFRAME; el envío a todo Colombia; la garantía anunciada de 6 meses (con nota para consultar condiciones); y la información de lentes fotocromáticos Transitions cuando aplique. Las afirmaciones de UV400, polarización, prueba con UVómetro, calidad y resistencia se presentan según la información comercial entregada por CHEMY y no se han verificado de forma independiente.
 
 ### Fotografías
 
-Las fotografías suministradas se encuentran en `assets/`. En `js/products.js` cada foto lleva `src` y `name`; si además tiene `color`, aparece en el selector "Elige el lente" de la portada (solo para el primer producto). `cover` indica qué foto abre la tarjeta del catálogo. El modelo RADAR se dejó intencionalmente sin fotografía porque entre los recursos adjuntos no se pudo identificar una imagen inequívoca de ese producto. Mientras tanto la tarjeta muestra una ilustración con tantos lentes como indique `lensCount`. Añade fotos confirmadas en `images` y la ilustración desaparece sola.
-
-### Logos
-
-Salen de los dos originales de la marca, recortados sobre transparencia para usarlos encima de negro:
-
-| Archivo | Uso |
-|---|---|
-| `logo-leon.webp` y `logo-nombre.webp` | Cabecera; el león también en la portada |
-| `logo-elegancia.webp` | Sección Nosotros |
-| `logo-conecta.webp` | Pie de página |
-| `favicon.png`, `apple-touch-icon.png`, `og-chemy.jpg` | Pestaña, icono en el móvil y vista previa al compartir |
-
-### Tipografías
-
-Tektur (títulos) e Instrument Sans (textos), alojadas en `assets/fonts/` con su licencia OFL. No se cargan fuentes de terceros.
+Las fotografías suministradas se encuentran en `assets/`. Se agregó una imagen del kit RADAR y se organizó una galería independiente para BATWOLF, identificado por la inscripción visible en la varilla de las nuevas fotografías. Las fotos duplicadas se omitieron para evitar repeticiones. También se añadieron los videos adjuntos a las fichas PITBOSS y MFRAME; se reproducen manualmente y no se descargan hasta abrir la ficha.
 
 ### Dominio y SEO
 
@@ -52,11 +41,12 @@ Antes de publicar, sustituye `https://TU-DOMINIO.com` por el dominio definitivo 
 ## Qué está implementado
 
 - Diseño responsive para móvil, tablet y escritorio.
-- Selector de lente en la portada, que cambia la foto y se refleja en la ficha y en el mensaje de WhatsApp.
+- Pantalla de carga breve con salida de seguridad.
 - Navegación móvil y header que cambia al desplazarse.
 - Catálogo renderizado desde un archivo de datos editable.
-- Fichas de producto en modal con galería, miniaturas y variante MFRAME.
-- Mensajes de WhatsApp personalizados por producto y variante, una vez configurado el número.
+- Fichas de producto en modal con galería y miniaturas para PITBOSS, RADAR, MFRAME y BATWOLF.
+- Videos de producto bajo demanda en las fichas PITBOSS y MFRAME.
+- Selección de variantes MFRAME y mensajes de WhatsApp personalizados por producto y variante, una vez configurado el número.
 - Estados honestos de precio y disponibilidad por confirmar.
 - Metadatos SEO básicos, Open Graph, robots y sitemap editable.
 - Imágenes adjuntas integradas como archivos locales.
@@ -66,7 +56,7 @@ Antes de publicar, sustituye `https://TU-DOMINIO.com` por el dominio definitivo 
 
 Esta entrega es una tienda estática de catálogo y captación por WhatsApp. No procesa pagos, no mantiene inventario sincronizado y no incluye un panel administrativo autenticado. Un panel seguro requiere backend, base de datos, autenticación del lado del servidor, autorización por roles, almacenamiento de imágenes y controles de auditoría. No es seguro simular ese panel con una contraseña o rol guardado en JavaScript.
 
-WhatsApp no se puede probar contra el número comercial hasta que se configure. Los precios, stock y datos de envío deben confirmarse antes del lanzamiento. No se afirma autenticidad, certificación ni características adicionales fuera de la información entregada en el brief.
+WhatsApp no se puede probar contra el número comercial hasta que se configure. Los precios, stock y datos de envío deben confirmarse antes del lanzamiento. No se ha verificado de forma independiente la autenticidad, certificación ni resistencia de los productos. Las afirmaciones comerciales visibles corresponden a la información suministrada por CHEMY y deben respaldarse con la documentación correspondiente.
 
 ## Pruebas realizadas en esta entrega
 
