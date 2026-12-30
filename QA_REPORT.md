@@ -11,7 +11,11 @@
 | Rutas de fotografías usadas por el catálogo | Sin referencias ausentes |
 | Balance de llaves CSS | Correcto |
 | Lectura del XML del sitemap | Correcta |
-| Carga de los datos del catálogo | 3 productos cargados; 4 variantes MFRAME |
+| Carga de los datos del catálogo | 4 productos cargados; 4 variantes MFRAME |
+| Fotografías añadidas | 1 foto RADAR y 7 fotos BATWOLF; duplicados omitidos |
+| Videos locales | 2 videos incluidos y vinculados a PITBOSS y MFRAME; reproducción manual |
+| Integración de detalles comerciales | PITBOSS, RADAR, MFRAME, rango de precios, envíos y garantía agregados |
+| Verificación de precio exacto | No configurado; solo se muestra el rango informado de $130.000–$195.000 COP |
 
 ## Validaciones no completadas
 
@@ -23,8 +27,9 @@ Tampoco se pueden verificar pedidos reales sin configurar el número de WhatsApp
 
 1. Configurar el número de WhatsApp en `js/config.js`.
 2. Cargar precios y disponibilidad verificados en `js/products.js`.
-3. Añadir fotografía inequívoca del modelo RADAR.
+3. Asignar el precio individual de cada modelo dentro del rango, cuando quede confirmado.
 4. Sustituir el dominio de ejemplo en `sitemap.xml` y `robots.txt`.
 5. Confirmar características comerciales y documentación de producto antes de publicarlas.
-6. Configurar HTTPS y cabeceras de seguridad en el proveedor de hosting.
-7. Implementar backend, base de datos y autenticación del servidor si se necesita panel administrativo.
+6. Confirmar precio, disponibilidad, características y contenido del kit BATWOLF antes de ampliar su descripción comercial.
+7. Configurar HTTPS y cabeceras de seguridad en el proveedor de hosting.
+8. Implementar backend, base de datos y autenticación del servidor si se necesita panel administrativo.
