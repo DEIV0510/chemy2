@@ -40,3 +40,16 @@ Tampoco se pueden verificar pedidos reales sin configurar el número de WhatsApp
 Se corrigió `js/products.js`, que estaba dejando `window.CHEMY_PRODUCTS` como un arreglo vacío. Ahora contiene los cuatro productos y sus galerías, utilizando rutas relativas que corresponden a archivos presentes en el repositorio. También se actualizó este informe y la guía de configuración para eliminar la instrucción obsoleta que indicaba que el catálogo estaba vacío.
 
 La comprobación confirma que los nombres de archivo referenciados existen en el árbol de GitHub. No se ejecutó Chromium en esta sesión, por lo que la inspección visual en navegador y la publicación desplegada siguen pendientes de verificación.
+
+
+## Reorganización visual del catálogo — 30 de diciembre de 2026
+
+- Se eliminó el tratamiento de tarjeta destacada para el primer producto.
+- Los cuatro modelos usan tarjetas de catálogo con estructura y jerarquía consistentes.
+- Escritorio y tablet: cuadrícula de dos columnas.
+- Móvil: una columna con botones apilados.
+- Las fotografías usan `object-fit: contain` para evitar recortes de los productos y sus accesorios.
+- La selección de miniaturas se conserva dentro de la ficha modal de cada producto.
+- Los botones de WhatsApp y de detalles permanecen conectados al producto correspondiente.
+
+Se verificó el contenido actualizado en GitHub, la presencia de los estilos responsive, el balance de llaves CSS/JavaScript y la conservación de los manejadores de galería y compra. No se ejecutó una prueba visual real en Chromium en esta sesión; el renderizado final debe revisarse después del despliegue.
