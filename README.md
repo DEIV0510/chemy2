@@ -28,7 +28,22 @@ Edita `js/products.js`. Cada producto tiene `price: null`; reemplázalo por un v
 
 ### Fotografías
 
-Las fotografías suministradas se encuentran en `assets/`. El modelo RADAR se dejó intencionalmente sin fotografía porque entre los recursos adjuntos no se pudo identificar una imagen inequívoca de ese producto. Añade una foto confirmada y cambia `image` e `images` en `js/products.js` cuando esté disponible.
+Las fotografías suministradas se encuentran en `assets/`. En `js/products.js` cada foto lleva `src` y `name`; si además tiene `color`, aparece en el selector "Elige el lente" de la portada (solo para el primer producto). `cover` indica qué foto abre la tarjeta del catálogo. El modelo RADAR se dejó intencionalmente sin fotografía porque entre los recursos adjuntos no se pudo identificar una imagen inequívoca de ese producto. Mientras tanto la tarjeta muestra una ilustración con tantos lentes como indique `lensCount`. Añade fotos confirmadas en `images` y la ilustración desaparece sola.
+
+### Logos
+
+Salen de los dos originales de la marca, recortados sobre transparencia para usarlos encima de negro:
+
+| Archivo | Uso |
+|---|---|
+| `logo-leon.webp` y `logo-nombre.webp` | Cabecera; el león también en la portada |
+| `logo-elegancia.webp` | Sección Nosotros |
+| `logo-conecta.webp` | Pie de página |
+| `favicon.png`, `apple-touch-icon.png`, `og-chemy.jpg` | Pestaña, icono en el móvil y vista previa al compartir |
+
+### Tipografías
+
+Tektur (títulos) e Instrument Sans (textos), alojadas en `assets/fonts/` con su licencia OFL. No se cargan fuentes de terceros.
 
 ### Dominio y SEO
 
@@ -37,7 +52,7 @@ Antes de publicar, sustituye `https://TU-DOMINIO.com` por el dominio definitivo 
 ## Qué está implementado
 
 - Diseño responsive para móvil, tablet y escritorio.
-- Pantalla de carga breve con salida de seguridad.
+- Selector de lente en la portada, que cambia la foto y se refleja en la ficha y en el mensaje de WhatsApp.
 - Navegación móvil y header que cambia al desplazarse.
 - Catálogo renderizado desde un archivo de datos editable.
 - Fichas de producto en modal con galería, miniaturas y variante MFRAME.
