@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# Sustituye TU-DOMINIO por el dominio definitivo antes de publicar.
+Sitemap: https://TU-DOMINIO.com/sitemap.xml
