@@ -24,11 +24,11 @@ Edita `js/config.js` y completa `whatsappNumber` con el número comercial en for
 
 ### Catálogo y precios
 
-La lista de `js/products.js` está vacía: mientras no haya productos, la página muestra el aviso "La colección está en camino". En ese mismo archivo hay un modelo comentado para copiar por cada producto. Con `price` se muestra el precio exacto; si es `null` y hay `priceRange`, el rango; si no, "Consultar precio".
+El catálogo activo está en `js/products.js` e incluye PITBOSS, RADAR, MFRAME y BATWOLF. Cada producto usa rutas locales a fotografías existentes en la raíz del proyecto o en `assets/`. Los precios individuales están pendientes de confirmación; por ahora se muestra el rango general informado de $130.000 a $195.000 COP. Con `price` se muestra el precio exacto; si es `null` y hay `priceRange`, el rango; si no, "Consultar precio".
 
 ### Fotografías
 
-Guarda las fotos en `assets/` y agrégalas en `images`, cada una con `src` y `name`. `cover` indica cuál abre la tarjeta. Un producto sin fotos muestra una ilustración con tantos lentes como indique `lensCount`. Usa solo productos y fotos con marca propia o sin marcas ajenas.
+Las fotografías del catálogo actual están enlazadas desde `js/products.js`. Para añadir nuevas fotos, guarda el archivo en `assets/` y agrega una entrada en `images` con `src` y `name`. `cover` indica cuál abre la tarjeta. Un producto sin fotos muestra una ilustración con tantos lentes como indique `lensCount`.
 
 ### Logos
 
