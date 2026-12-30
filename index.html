@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0a0a">
-  <meta name="description" content="Descubre la colección CHEMY de gafas deportivas y accesorios. Modelos entre $130.000 y $195.000 COP, garantía de 6 meses y envíos a todo Colombia.">
+  <meta name="description" content="Gafas deportivas y accesorios CHEMY. Atención personalizada, garantía de 6 meses y envíos a todo Colombia.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="CHEMY | Conecta con tu estilo">
   <meta property="og:description" content="Gafas deportivas para quienes buscan destacar en cada momento.">
@@ -44,43 +44,81 @@
 
   <main>
     <section class="hero" id="inicio" aria-labelledby="heroTitle">
-      <div class="hero__stage" id="heroStage">
-        <img class="is-on" src="assets/pitboss-gold-detail.webp" alt="Oakley Pitboss, negro y dorado" width="1600" height="1200" fetchpriority="high">
-      </div>
-
-      <div class="hero__case">
-        <svg class="hero__facets" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="fA" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a332a"/><stop offset="1" stop-color="#141211"/></linearGradient>
-            <linearGradient id="fB" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#262019"/><stop offset="1" stop-color="#0e0d0c"/></linearGradient>
-            <linearGradient id="fG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5f17"/><stop offset=".5" stop-color="#f6dc8b"/><stop offset="1" stop-color="#9c6d1c"/></linearGradient>
-          </defs>
-          <polygon points="100,0 87,58 72,0" fill="url(#fA)"/>
-          <polygon points="72,0 87,58 66,40" fill="#0f0e0d"/>
-          <polygon points="87,58 98,100 74,100" fill="url(#fB)"/>
-          <polyline points="100,0 87,58 98,100" fill="none" stroke="url(#fG)" stroke-width="5" vector-effect="non-scaling-stroke"/>
-          <polyline points="72,0 87,58 74,100" fill="none" stroke="#6d4d17" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        </svg>
-        <div class="hero__content">
-          <div class="lion" id="heroLion" role="img" aria-label="León dorado, emblema de CHEMY">
-            <img class="lion__base" src="assets/logo-leon.webp" alt="" width="608" height="677">
-            <img class="lion__lit" src="assets/logo-leon.webp" alt="" width="608" height="677">
-            <span class="lion__tint"></span>
-          </div>
+      <div class="wrap hero__grid">
+        <div class="hero__text">
           <h1 id="heroTitle"><span>No sigas tendencias.</span> <span>Marca tu estilo.</span></h1>
           <p>Gafas deportivas para quienes buscan destacar en cada momento.</p>
           <div class="actions">
-            <a class="btn btn--gold" href="#productos">Ver modelos</a>
-            <button class="btn btn--line" type="button" data-whatsapp>Comprar por WhatsApp</button>
+            <a class="btn btn--gold" href="#productos">Ver la colección</a>
+            <button class="btn btn--line" type="button" data-whatsapp>Escribir por WhatsApp</button>
           </div>
+          <fieldset class="picker">
+            <legend>Cámbiale el lente</legend>
+            <div class="picker__options" id="lensOptions"></div>
+            <span class="picker__name" id="lensName" aria-live="polite"></span>
+          </fieldset>
+        </div>
+        <div class="lion" id="heroLion" role="img" aria-label="El león de CHEMY con un lente deportivo puesto">
+          <svg class="lion__rays" viewBox="0 0 100 100" aria-hidden="true">
+            <polygon points="50,50 14,0 36,0" fill="#1d1915"/>
+            <polygon points="50,50 36,0 55,0" fill="#272119"/>
+            <polygon points="50,50 55,0 76,0" fill="#171411"/>
+            <polygon points="50,50 76,0 100,8" fill="#2a241b"/>
+            <polygon points="50,50 100,8 100,33" fill="#1b1713"/>
+            <polygon points="50,50 100,33 100,55" fill="#241f18"/>
+            <polygon points="50,50 100,55 100,80" fill="#15120f"/>
+            <polygon points="50,50 100,80 82,100" fill="#211c16"/>
+            <polygon points="50,50 82,100 58,100" fill="#181512"/>
+            <polygon points="50,50 58,100 38,100" fill="#262018"/>
+            <polygon points="50,50 38,100 15,100" fill="#14110f"/>
+            <polygon points="50,50 15,100 0,78" fill="#201b15"/>
+            <polygon points="50,50 0,78 0,52" fill="#191613"/>
+            <polygon points="50,50 0,52 0,24" fill="#231e17"/>
+            <polygon points="50,50 0,24 14,0" fill="#161310"/>
+            <path d="M50 50L14 0M50 50L36 0M50 50L55 0M50 50L76 0M50 50L100 8M50 50L100 33M50 50L100 55M50 50L100 80M50 50L82 100M50 50L58 100M50 50L38 100M50 50L15 100M50 50L0 78M50 50L0 52M50 50L0 24" fill="none" stroke="#6d4d17" stroke-opacity=".55" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <span class="lion__glow"></span>
+          <img class="lion__base" src="assets/logo-leon.webp" alt="" width="608" height="677">
+          <img class="lion__lit" src="assets/logo-leon.webp" alt="" width="608" height="677">
+          <svg class="shield" viewBox="0 0 608 677" aria-hidden="true">
+            <defs>
+              <linearGradient id="lensFill" x1="0" y1="0" x2="0" y2="1"><stop class="lens-a" offset="0"/><stop class="lens-b" offset=".5"/><stop class="lens-c" offset="1"/></linearGradient>
+              <linearGradient id="lensRim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5210"/><stop offset=".5" stop-color="#f6dc8b"/><stop offset="1" stop-color="#7a5210"/></linearGradient>
+              <filter id="lensShade" x="-10%" y="-20%" width="120%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+              <clipPath id="lensClip"><path d="M108 240L200 220L305 226L410 220L502 240L506 268L470 322L420 346L365 338L336 300L322 280L288 280L274 300L245 338L190 346L140 322L104 268Z"/></clipPath>
+              <g id="lensHalf">
+                <polygon points="108,240 200,220 176,284" fill="#fff" fill-opacity="0.34"/>
+                <polygon points="200,220 250,276 176,284" fill="#fff" fill-opacity="0.14"/>
+                <polygon points="200,220 305,226 250,276" fill="#fff" fill-opacity="0.05"/>
+                <polygon points="305,226 305,280 288,280 250,276" fill="#fff" fill-opacity="0.16"/>
+                <polygon points="108,240 104,268 176,284" fill="#fff" fill-opacity="0.2"/>
+                <polygon points="104,268 140,322 176,284" fill="#000" fill-opacity="0.08"/>
+                <polygon points="140,322 190,346 176,284" fill="#000" fill-opacity="0.26"/>
+                <polygon points="190,346 245,338 176,284" fill="#000" fill-opacity="0.16"/>
+                <polygon points="245,338 250,276 176,284" fill="#fff" fill-opacity="0.07"/>
+                <polygon points="245,338 274,300 250,276" fill="#000" fill-opacity="0.24"/>
+                <polygon points="274,300 288,280 250,276" fill="#000" fill-opacity="0.1"/>
+              </g>
+            </defs>
+            <g class="shield__swap">
+              <path d="M108 240L200 220L305 226L410 220L502 240L506 268L470 322L420 346L365 338L336 300L322 280L288 280L274 300L245 338L190 346L140 322L104 268Z" transform="translate(0 16)" fill="#000" fill-opacity=".6" filter="url(#lensShade)"/>
+              <path d="M108 240L200 220L305 226L410 220L502 240L506 268L470 322L420 346L365 338L336 300L322 280L288 280L274 300L245 338L190 346L140 322L104 268Z" fill="url(#lensFill)"/>
+              <use href="#lensHalf"/>
+              <use href="#lensHalf" transform="matrix(-1 0 0 1 610 0)" opacity=".75"/>
+              <g clip-path="url(#lensClip)">
+                <g class="shield__glare" fill="#fff" fill-opacity=".2">
+                  <polygon points="236,200 268,200 202,360 170,360"/>
+                  <polygon points="278,200 286,200 220,360 212,360"/>
+                  <polygon points="440,200 472,200 406,360 374,360"/>
+                  <polygon points="482,200 490,200 424,360 416,360"/>
+                </g>
+              </g>
+              <path d="M58 236L84 216L200 202L305 209L410 202L526 216L552 236L526 252L506 268L500 246L410 228L305 235L200 228L110 246L104 268L84 252Z" fill="#0c0b0a"/>
+              <path d="M58 236L84 216L200 202L305 209L410 202L526 216L552 236" fill="none" stroke="url(#lensRim)" stroke-width="2.5"/>
+            </g>
+          </svg>
         </div>
       </div>
-
-      <fieldset class="picker" id="lensPicker">
-        <legend>Elige el lente</legend>
-        <div class="picker__options" id="lensOptions"></div>
-        <div class="picker__now"><strong id="lensName" aria-live="polite">Negro y dorado</strong><button class="link" type="button" id="lensDetails">Ver detalles</button></div>
-      </fieldset>
     </section>
 
     <section class="catalog" id="productos" aria-labelledby="catalogTitle">
@@ -90,12 +128,11 @@
           <p>Una selección de gafas deportivas y accesorios donde el diseño, la actitud y la funcionalidad se encuentran.</p>
         </div>
         <ul class="facts">
-          <li><strong>$130.000 a $195.000</strong><span>Rango de precios de la colección, en pesos colombianos.</span></li>
           <li><strong>Garantía de 6 meses</strong><span>Consulta con CHEMY las condiciones y la cobertura.</span></li>
           <li><strong>Envíos a todo Colombia</strong><span>Consulta cobertura y tiempos para tu ubicación.</span></li>
+          <li><strong>Atención personalizada</strong><span>Resuelve tus dudas y recibe acompañamiento durante tu compra.</span></li>
         </ul>
         <div class="products" id="productGrid"></div>
-        <p class="catalog__note">Confirma el precio, la disponibilidad y las condiciones de garantía de cada modelo antes de hacer tu pedido. Solo algunas referencias incluyen lente fotocromático; pregunta por la versión disponible.</p>
       </div>
     </section>
 

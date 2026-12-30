@@ -22,13 +22,13 @@ También puede publicarse como sitio estático en un hosting compatible.
 
 Edita `js/config.js` y completa `whatsappNumber` con el número comercial en formato internacional, solo dígitos. Para Colombia, empieza por `57` seguido del número. No incluyas `+`, espacios ni guiones.
 
-### Precios y disponibilidad
+### Catálogo y precios
 
-El catálogo muestra el rango de la colección, de $130.000 a $195.000 COP (`priceRange` en `js/products.js` y el bloque `facts` de `index.html`). Cuando un modelo tenga precio definitivo, ponlo en `price` y reemplaza al rango en su ficha. La disponibilidad y el texto descriptivo también se editan allí. El catálogo refleja los cambios automáticamente.
+La lista de `js/products.js` está vacía: mientras no haya productos, la página muestra el aviso "La colección está en camino". En ese mismo archivo hay un modelo comentado para copiar por cada producto. Con `price` se muestra el precio exacto; si es `null` y hay `priceRange`, el rango; si no, "Consultar precio".
 
 ### Fotografías
 
-Las fotografías suministradas se encuentran en `assets/`. En `js/products.js` cada foto lleva `src` y `name`; si además tiene `color`, aparece en el selector "Elige el lente" de la portada (solo para el primer producto). `cover` indica qué foto abre la tarjeta del catálogo. El modelo RADAR se dejó intencionalmente sin fotografía porque entre los recursos adjuntos no se pudo identificar una imagen inequívoca de ese producto. Mientras tanto la tarjeta muestra una ilustración con tantos lentes como indique `lensCount`. Añade fotos confirmadas en `images` y la ilustración desaparece sola.
+Guarda las fotos en `assets/` y agrégalas en `images`, cada una con `src` y `name`. `cover` indica cuál abre la tarjeta. Un producto sin fotos muestra una ilustración con tantos lentes como indique `lensCount`. Usa solo productos y fotos con marca propia o sin marcas ajenas.
 
 ### Logos
 
@@ -52,10 +52,10 @@ Antes de publicar, sustituye `https://TU-DOMINIO.com` por el dominio definitivo 
 ## Qué está implementado
 
 - Diseño responsive para móvil, tablet y escritorio.
-- Selector de lente en la portada, que cambia la foto y se refleja en la ficha y en el mensaje de WhatsApp.
+- Selector de lente en la portada, que cambia el color del lente que lleva puesto el león.
 - Navegación móvil y header que cambia al desplazarse.
 - Catálogo renderizado desde un archivo de datos editable.
-- Fichas de producto en modal con galería, miniaturas y variante MFRAME.
+- Fichas de producto en modal con galería, miniaturas y variantes.
 - Mensajes de WhatsApp personalizados por producto y variante, una vez configurado el número.
 - Estados honestos de precio y disponibilidad por confirmar.
 - Metadatos SEO básicos, Open Graph, robots y sitemap editable.
