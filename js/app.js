@@ -83,23 +83,29 @@
     </div>`;
 
   function renderProducts() {
-    if (!products.length) { $('#productGrid').innerHTML = emptyHtml(); return; }
-    $('#productGrid').innerHTML = products.map((product, index) => {
+    if (!products.length) {
+      $('#productGrid').innerHTML = emptyHtml();
+      return;
+    }
+
+    $('#productGrid').innerHTML = products.map(product => {
       const photos = photosOf(product);
-      const lead = index === 0;
-      const cover = photos[product.cover] ? product.cover : 0;
+      const coverIndex = photos[product.cover] ? product.cover : 0;
+      const cover = photos[coverIndex];
+
       return `
-        <article class="product${lead ? ' product--lead' : ''}" data-id="${esc(product.id)}">
+        <article class="product" data-id="${esc(product.id)}">
           <div class="product__media">
-            <button class="product__photo${photos.length ? '' : ' product__photo--art'}" type="button" data-details aria-label="Ver detalles de ${esc(product.name)}">${photoHtml(product, photos[cover])}</button>
-            ${lead && photos.length > 1 ? `<div class="thumbs">${thumbsHtml(photos, cover)}</div>` : ''}
+            <button class="product__photo${photos.length ? '' : ' product__photo--art'}" type="button" data-details aria-label="Ver detalles de ${esc(product.name)}">
+              ${photoHtml(product, cover)}
+            </button>
+            ${photos.length ? `<span class="product__gallery-count">Galería · ${photos.length} ${photos.length === 1 ? 'foto' : 'fotos'}</span>` : ''}
           </div>
           <div class="product__info">
             ${product.badge ? `<span class="tag">${esc(product.badge)}</span>` : ''}
             <h3>${esc(product.name)}</h3>
             <p>${esc(product.description)}</p>
             <ul class="ticks">${(product.features || []).map(item => `<li>${esc(item)}</li>`).join('')}</ul>
-            ${photos.length ? '' : '<p class="product__note">Aún no publicamos la foto de este modelo. Pídela por WhatsApp.</p>'}
             <div class="price">${priceHtml(product)}</div>
             <div class="actions">
               <button class="btn btn--gold" type="button" data-buy>Pedir por WhatsApp</button>
@@ -108,20 +114,6 @@
           </div>
         </article>`;
     }).join('');
-  }
-
-  // Foto que el visitante dejó elegida en la ficha destacada.
-  const chosen = {};
-  const chosenLook = product => {
-    const photo = photosOf(product)[chosen[product.id] ?? -1];
-    return photo && photo.color ? photo.name : '';
-  };
-
-  function choosePhoto(card, index) {
-    const product = findProduct(card.dataset.id);
-    chosen[product.id] = index;
-    $('.product__photo', card).innerHTML = photoHtml(product, photosOf(product)[index], true);
-    $$('.thumb', card).forEach((thumb, i) => thumb.setAttribute('aria-pressed', String(i === index)));
   }
 
   /* ---------- Ficha de producto ---------- */
@@ -137,7 +129,7 @@
     $$('.thumb', $('#modalThumbs')).forEach((thumb, i) => thumb.setAttribute('aria-pressed', String(i === index)));
   }
 
-  function openProduct(product, photo = chosen[product.id] ?? (photosOf(product)[product.cover] ? product.cover : 0)) {
+  function openProduct(product, photo = (photosOf(product)[product.cover] ? product.cover : 0)) {
     const list = items => (items || []).map(item => `<li>${esc(item)}</li>`).join('');
     const photos = photosOf(product);
     active = { product, photo };
@@ -225,10 +217,8 @@
       const card = event.target.closest('.product');
       if (!card) return;
       const product = findProduct(card.dataset.id);
-      const thumb = event.target.closest('[data-photo]');
-      if (thumb) choosePhoto(card, Number(thumb.dataset.photo));
-      else if (event.target.closest('[data-details]')) openProduct(product);
-      else if (event.target.closest('[data-buy]')) sendWhatsApp(productMessage(product, { look: chosenLook(product) }));
+      if (event.target.closest('[data-details]')) openProduct(product);
+      else if (event.target.closest('[data-buy]')) sendWhatsApp(productMessage(product));
     });
 
     $('#modalThumbs').addEventListener('click', event => {
