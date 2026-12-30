@@ -24,7 +24,7 @@ Edita `js/config.js` y completa `whatsappNumber` con el número comercial en for
 
 ### Precios y disponibilidad
 
-Edita `js/products.js`. Cada producto tiene `price: null`; reemplázalo por un valor numérico en pesos colombianos. La disponibilidad y el texto descriptivo también se editan allí. El catálogo refleja los cambios automáticamente.
+El catálogo muestra el rango de la colección, de $130.000 a $195.000 COP (`priceRange` en `js/products.js` y el bloque `facts` de `index.html`). Cuando un modelo tenga precio definitivo, ponlo en `price` y reemplaza al rango en su ficha. La disponibilidad y el texto descriptivo también se editan allí. El catálogo refleja los cambios automáticamente.
 
 ### Fotografías
 

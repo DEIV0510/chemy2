@@ -1,7 +1,8 @@
 /*
  * Catálogo editable de CHEMY.
  *
- * price: null muestra "Consultar precio". Pon un número en pesos para publicarlo (ej. 180000).
+ * price: precio exacto en pesos (ej. 180000). Mientras sea null se muestra priceRange,
+ *        el rango de la colección, y si tampoco existe, "Consultar precio".
  * images: cada foto lleva { src, name }. Opcionales:
  *   - color: color del lente. Las fotos con color del PRIMER producto aparecen
  *            en el selector "Elige el lente" de la portada.
@@ -16,7 +17,8 @@ window.CHEMY_PRODUCTS = [
     tagline: "Estilo que impone presencia.",
     description: "Una silueta deportiva de líneas contundentes, pensada para destacar dentro y fuera de la ruta.",
     price: null,
-    availability: "Consultar disponibilidad",
+    priceRange: { min: 130000, max: 195000 },
+    availability: "Disponibilidad por confirmar",
     badge: "Destacado",
     cover: 1,
     images: [
@@ -37,9 +39,10 @@ window.CHEMY_PRODUCTS = [
     name: "Oakley M-Frame",
     subtitle: "Kit de 6 lentes",
     tagline: "Preparado para cada movimiento.",
-    description: "Un kit versátil con diferentes lentes y accesorios para personalizar la experiencia.",
+    description: "Un kit de 6 lentes, uno de ellos fotocromático, con accesorios para diferentes momentos y estilos.",
     price: null,
-    availability: "Consultar disponibilidad",
+    priceRange: { min: 130000, max: 195000 },
+    availability: "Disponibles: Murciélago, Híbrido, Strike e Híbrido S",
     badge: "6 lentes",
     images: [
       { src: "assets/mframe-full-kit.webp", name: "Kit completo" },
@@ -47,7 +50,7 @@ window.CHEMY_PRODUCTS = [
       { src: "assets/mframe-accessories.webp", name: "Accesorios" }
     ],
     features: ["6 lentes intercambiables", "Incluye un lente fotocromático", "Protección UV400 anunciada con prueba de UVómetro"],
-    includes: ["6 lentes", "Funda de tela", "Kit de limpieza", "Paño", "Líquido", "Strap", "Funda rígida", "Nariguera de repuesto", "Caja", "Folletos"],
+    includes: ["6 lentes intercambiables", "Funda de tela", "Kit de limpieza", "Paño y líquido de limpieza", "Strap", "Funda rígida", "Nariguera de repuesto", "Caja y folletos"],
     variants: ["Murciélago", "Híbrido", "Strike", "Híbrido S"]
   },
   {
@@ -55,14 +58,15 @@ window.CHEMY_PRODUCTS = [
     name: "Oakley Radar",
     subtitle: "Kit de 7 lentes",
     tagline: "Un modelo. Diferentes formas de destacar.",
-    description: "Un sistema de lentes intercambiables para adaptar el estilo a diferentes condiciones de luz.",
+    description: "Un sistema de 7 lentes intercambiables para adaptar el estilo a diferentes condiciones de luz.",
     price: null,
-    availability: "Consultar disponibilidad",
+    priceRange: { min: 130000, max: 195000 },
+    availability: "Disponibilidad por confirmar",
     badge: "7 lentes",
     images: [],
     lensCount: 7,
-    features: ["7 lentes intercambiables", "Lente fotocromático", "Se oscurece con el sol y se aclara en la sombra"],
-    includes: ["7 lentes", "Paño de microfibra", "Funda de microfibra", "Estuche marcado"],
+    features: ["7 lentes intercambiables", "Incluye un lente fotocromático, que se oscurece con el sol y se aclara en la sombra"],
+    includes: ["7 lentes intercambiables", "Paño de microfibra", "Funda de microfibra", "Estuche marcado"],
     variants: []
   }
 ];

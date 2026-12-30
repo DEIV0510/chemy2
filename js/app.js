@@ -8,7 +8,16 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = value => value == null || value === ''
     ? 'Consultar precio'
-    : new Intl.NumberFormat(config.locale || 'es-CO', { style: 'currency', currency: config.currency || 'COP', maximumFractionDigits: 0 }).format(value);
+    : new Intl.NumberFormat(config.locale || 'es-CO', { style: 'currency', currency: config.currency || 'COP', maximumFractionDigits: 0 }).format(value).replace(/\s/g, '');
+  const hasPrice = product => product.price != null && product.price !== '';
+  const hasRange = product => !hasPrice(product) && product.priceRange?.min != null && product.priceRange?.max != null;
+  const priceText = product => hasRange(product)
+    ? `${money(product.priceRange.min)} a ${money(product.priceRange.max)}`
+    : money(product.price);
+  const priceHtml = product => `
+    ${hasRange(product) ? '<span class="price__label">Rango de la colección</span>' : ''}
+    <strong>${esc(priceText(product))}</strong>
+    <span>${esc(product.availability || 'Consultar disponibilidad')}</span>`;
   const photosOf = product => (product.images || []).map(item => typeof item === 'string' ? { src: item, name: '' } : item);
   const fullName = product => product.name + (product.subtitle ? `, ${product.subtitle.toLowerCase()}` : '');
   const findProduct = id => products.find(product => product.id === id);
@@ -77,7 +86,7 @@
             <p>${esc(product.description)}</p>
             <ul class="ticks">${(product.features || []).map(item => `<li>${esc(item)}</li>`).join('')}</ul>
             ${photos.length ? '' : '<p class="product__note">Aún no publicamos la foto de este modelo. Pídela por WhatsApp.</p>'}
-            <div class="price"><strong>${esc(money(product.price))}</strong><span>${esc(product.availability)}</span></div>
+            <div class="price">${priceHtml(product)}</div>
             <div class="actions">
               <button class="btn btn--gold" type="button" data-buy>Pedir por WhatsApp</button>
               <button class="btn btn--ink" type="button" data-details>Ver detalles</button>
@@ -121,8 +130,7 @@
     $('#modalTitle').textContent = product.name;
     $('#modalTagline').textContent = product.tagline || '';
     $('#modalDescription').textContent = product.description || '';
-    $('#modalPrice').textContent = money(product.price);
-    $('#modalAvailability').textContent = product.availability || 'Consultar disponibilidad';
+    $('#modalPrice').innerHTML = priceHtml(product);
     $('#modalFeatures').innerHTML = list(product.features);
     $('#modalIncludes').innerHTML = list(product.includes);
     const variants = product.variants || [];
@@ -246,8 +254,13 @@
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
     dialog.addEventListener('close', () => document.body.append($('#toast')));
 
-    // El botón flotante aparece al salir de la portada, donde ya hay uno igual.
-    new IntersectionObserver(([entry]) => $('.float').classList.toggle('is-visible', !entry.isIntersecting), { rootMargin: '-120px 0px 0px' }).observe($('.hero'));
+    // El botón flotante se oculta en la portada y en contacto, que ya tienen uno igual.
+    const covered = new Set();
+    const watcher = new IntersectionObserver(entries => {
+      entries.forEach(entry => covered[entry.isIntersecting ? 'add' : 'delete'](entry.target));
+      $('.float').classList.toggle('is-visible', !covered.size);
+    }, { rootMargin: '-120px 0px -80px' });
+    [$('.hero'), $('.contact')].forEach(section => watcher.observe(section));
 
     $('#currentYear').textContent = new Date().getFullYear();
   }
